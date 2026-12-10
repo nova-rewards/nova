@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NOVA REWARDS — program transparent de recomandare pentru produse digitale.">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>NOVA REWARDS — Recomandă. Câștigă.</title>
+  <style>
+    :root{--bg:#09090c;--panel:#131318;--panel2:#1b1b22;--red:#f04452;--red2:#bd1e2d;--text:#f7f7fa;--muted:#a5a5b1;--line:#2a2a33;--green:#73d69a}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 80% 0%,#301017 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:inherit;text-decoration:none} button,input{font:inherit} .wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#09090ceF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+    .nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-weight:900;letter-spacing:.08em;font-size:1.05rem}.brand b{color:var(--red)}
+    nav{display:flex;gap:22px;align-items:center}nav a{font-size:.92rem;color:#d0d0d8}nav a:hover{color:#fff}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:12px 18px;font-weight:750;cursor:pointer;background:var(--red);color:white;transition:.2s}
+    .btn:hover{background:#ff5966;transform:translateY(-1px)}.btn.secondary{background:#24242d;border:1px solid #3a3a45}.btn.small{padding:9px 13px;font-size:.9rem}
+    .hero{padding:88px 0 70px;display:grid;grid-template-columns:1.2fr .8fr;gap:38px;align-items:center}
+    .eyebrow{display:inline-block;color:#ff8790;border:1px solid #65232c;background:#2a1116;padding:6px 11px;border-radius:99px;font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.02;letter-spacing:-.055em;margin:20px 0}h1 span{color:var(--red)}
+    .lead{font-size:1.12rem;color:#c0c0ca;max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+    .hero-card{background:linear-gradient(145deg,#211116,#15151c 65%);border:1px solid #51232a;border-radius:22px;padding:28px;box-shadow:0 24px 80px #0008}
+    .hero-card .big{font-size:3.6rem;font-weight:900;color:var(--red);line-height:1.1}.muted{color:var(--muted)}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+    .mini{background:#ffffff08;border:1px solid #ffffff12;padding:14px;border-radius:13px}.mini strong{display:block;font-size:1.1rem}
+    section{padding:58px 0}.section-head{max-width:680px;margin-bottom:26px}h2{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;margin:0 0 12px;letter-spacing:-.035em}.section-head p{color:var(--muted);margin:0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:22px}.card h3{margin:8px 0}.icon{width:42px;height:42px;border-radius:12px;background:#35151b;color:#ff7c86;display:grid;place-items:center;font-size:1.2rem;font-weight:900}
+    .price{font-size:1.45rem;font-weight:850;margin:12px 0 2px}.commission{font-size:.88rem;color:#ff8b94}.tag{display:inline-block;font-size:.72rem;color:#ff9da5;background:#35151b;border-radius:99px;padding:4px 8px}
+    .steps{counter-reset:step}.step{position:relative;padding-left:58px;min-height:54px;margin:18px 0}.step:before{counter-increment:step;content:counter(step);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:12px;background:#35151b;color:#ff929a;display:grid;place-items:center;font-weight:900}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:18px}.notice{border:1px solid #6b3339;background:#241317;border-radius:14px;padding:16px;color:#e8c6c9;font-size:.92rem}
+    .form{display:grid;gap:12px}.field label{display:block;font-size:.88rem;color:#c6c6d0;margin-bottom:6px}.field input{width:100%;padding:12px 13px;border-radius:10px;background:#0d0d12;border:1px solid #393943;color:white;outline:none}.field input:focus{border-color:var(--red)}
+    .dashboard{background:linear-gradient(145deg,#18181f,#101015);border:1px solid var(--line);border-radius:18px;padding:22px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.stat{background:#ffffff08;border:1px solid #ffffff10;border-radius:12px;padding:14px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:1.35rem}
+    .linkbox{display:flex;gap:8px;margin-top:8px}.linkbox input{flex:1;min-width:0}.status{font-size:.86rem;color:var(--green);min-height:22px}
+    footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    .hidden{display:none!important}.pill{font-size:.75rem;color:#bdbdc7;border:1px solid var(--line);padding:4px 8px;border-radius:99px}
+    @media(max-width:800px){nav{gap:12px}nav a{font-size:.82rem}.hero{grid-template-columns:1fr;padding-top:58px}.cards{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+    @media(max-width:560px){.nav{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 0}nav{width:100%;overflow:auto;padding-bottom:4px}.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.hero{padding-top:42px}.hero-card{padding:22px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#acasa" aria-label="NOVA REWARDS acasă">NOVA <b>REWARDS</b></a>
+    <nav aria-label="Navigare principală">
+      <a href="#produse">Produse</a><a href="#cum-functioneaza">Cum funcționează</a><a href="#afiliere">Afiliere</a><a href="#cont">Contul meu</a>
+    </nav>
+    <a class="btn small" href="#cont">Începe</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero" id="acasa">
+    <div>
+      <span class="eyebrow">Program de afiliere • 10% comision</span>
+      <h1>Recomandă.<br><span>Câștigă.</span><br>Corect.</h1>
+      <p class="lead">NOVA REWARDS conectează creatori de produse digitale cu oameni care le pot recomanda. Primești comision numai pentru vânzări eligibile, nu pentru înscrierea altor membri.</p>
+      <div class="actions"><a class="btn" href="#produse">Explorează produsele</a><a class="btn secondary" href="#cum-functioneaza">Cum funcționează</a></div>
+      <p class="muted" style="font-size:.83rem;margin-top:18px">Fără taxă de înscriere. Fără câștiguri garantate. Fără recrutare în lanț.</p>
+    </div>
+    <aside class="hero-card">
+      <span class="tag">MODEL DE COMISION</span>
+      <div class="big">10%</div>
+      <h3>Din vânzările eligibile</h3>
+      <p class="muted">Exemplu: la o comandă validă de 100 lei, comisionul brut este 10 lei, înainte de eventuale taxe, retururi sau ajustări.</p>
+      <div class="mini-grid"><div class="mini"><strong>0 lei</strong><span class="muted">taxă de înscriere</span></div><div class="mini"><strong>1 nivel</strong><span class="muted">recomandare directă</span></div></div>
+    </aside>
+  </div>
+
+  <section id="produse"><div class="wrap">
+    <div class="section-head"><h2>Produse digitale</h2><p>Exemple de produse pentru catalog. Înainte de lansarea comercială, înlocuiește-le cu produse reale pe care ai dreptul să le vinzi și adaugă descrieri, licențe și livrare.</p></div>
+    <div class="cards">
+      <article class="card"><div class="icon">G</div><span class="tag">Ghid digital</span><h3>Ghid de gaming</h3><p class="muted">Un ghid practic cu idei și recomandări pentru jucători.</p><div class="price">29 lei</div><div class="commission">2,90 lei comision estimativ / vânzare</div></article>
+      <article class="card"><div class="icon">W</div><span class="tag">Resurse digitale</span><h3>Pachet de wallpaper-uri</h3><p class="muted">Colecție de fundaluri digitale pentru desktop și telefon.</p><div class="price">19 lei</div><div class="commission">1,90 lei comision estimativ / vânzare</div></article>
+      <article class="card"><div class="icon">P</div><span class="tag">Mini-ghid</span><h3>Productivitate simplă</h3><p class="muted">Șabloane și idei pentru organizarea activităților zilnice.</p><div class="price">39 lei</div><div class="commission">3,90 lei comision estimativ / vânzare</div></article>
+    </div>
+    <p class="muted" style="font-size:.82rem;margin-top:16px">Catalog demonstrativ: produsele nu sunt încă disponibile la cumpărare.</p>
+  </div></section>
+
+  <section id="cum-functioneaza" style="background:#0e0e13;border-block:1px solid var(--line)"><div class="wrap">
+    <div class="section-head"><h2>Transparent, în 3 pași</h2><p>Recomandarea este opțională. Venitul afiliatului depinde de achiziții reale și validate.</p></div>
+    <div class="cards">
+      <div class="card steps"><div class="step"><h3>Îți creezi profilul</h3><p class="muted">Primești un cod personal de recomandare. În această versiune, profilul este salvat doar în browserul tău.</p></div></div>
+      <div class="card steps"><div class="step"><h3>Recomanzi un produs</h3><p class="muted">Distribui linkul tău și explici clar că este un link de afiliere.</p></div></div>
+      <div class="card steps"><div class="step"><h3>Se validează vânzarea</h3><p class="muted">Comisionul de 10% se calculează numai după confirmarea plății și expirarea perioadei aplicabile de retur.</p></div></div>
+    </div>
+  </div></section>
+
+  <section id="afiliere"><div class="wrap split">
+    <div><div class="section-head"><h2>Programul de afiliere</h2><p>Un singur nivel de comision: câștigi din comenzile atribuite linkului tău, nu din activitatea altor afiliați.</p></div>
+      <div class="step"><h3>Comision fix: 10%</h3><p class="muted">Aplicat la valoarea eligibilă a produsului, conform regulilor programului.</p></div>
+      <div class="step"><h3>Fără taxă de intrare</h3><p class="muted">Nu plătești pentru a deveni afiliat și nu trebuie să cumperi un pachet ca să participi.</p></div>
+      <div class="step"><h3>Fără promisiuni de venit</h3><p class="muted">Rezultatele depind de vânzări reale și nu sunt garantate.</p></div>
+    </div>
+    <div class="notice"><strong>Înainte de activarea plăților</strong><br>Este necesar un operator legal al programului, termeni contractuali, reguli de retur și rambursare, informări GDPR, evidență contabilă și un procesator de plăți care acceptă modelul. Nu colecta date bancare sau documente de identitate prin acest prototip.</div>
+  </div></section>
+
+  <section id="cont" style="background:#0e0e13;border-block:1px solid var(--line)"><div class="wrap split">
+    <div><div class="section-head"><h2>Contul tău</h2><p>Creează un profil local de demonstrație și generează un cod de recomandare.</p></div>
+      <form class="form card" id="profileForm">
+        <div class="field"><label for="displayName">Nume afișat</label><input id="displayName" maxlength="32" placeholder="Ex.: Alex" required></div>
+        <button class="btn" type="submit">Creează profil demo</button>
+        <p class="muted" style="font-size:.8rem;margin:0">Nu introduce parole, date bancare sau informații sensibile. Profilul rămâne pe acest dispozitiv și nu creează un cont real.</p>
+      </form>
+    </div>
+    <div class="dashboard" id="dashboard">
+      <span class="pill">PANOU DEMO</span><h3 id="welcome">Bun venit!</h3>
+      <div class="stats"><div class="stat"><small>Comisioane aprobate</small><strong>0,00 lei</strong></div><div class="stat"><small>Vânzări validate</small><strong>0</strong></div><div class="stat"><small>Rată comision</small><strong>10%</strong></div></div>
+      <label class="muted" for="refLink">Link demonstrativ de recomandare</label>
+      <div class="linkbox"><input id="refLink" readonly value="Creează un profil pentru cod"><button class="btn small" id="copyBtn" type="button">Copiază</button></div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="muted" style="font-size:.82rem">Acest link nu urmărește comenzi și nu generează bani. Pentru urmărire reală este necesar un server și o bază de date.</p>
+      <button class="btn secondary small" id="clearBtn" type="button">Șterge profilul demo</button>
+    </div>
+  </div></section>
+
+  <section id="reguli"><div class="wrap">
+    <div class="section-head"><h2>Reguli și transparență</h2><p>Acestea sunt punctele de pornire pentru documentele juridice finale, nu înlocuiesc consultanța juridică.</p></div>
+    <div class="cards">
+      <div class="card"><h3>Comisioane</h3><p class="muted">Se datorează numai pentru vânzări reale, plătite și validate. Comenzile anulate sau rambursate nu generează comision.</p></div>
+      <div class="card"><h3>Recomandări</h3><p class="muted">Este interzis spamul, publicitatea înșelătoare, auto-recomandarea frauduloasă și promisiunea unor câștiguri garantate.</p></div>
+      <div class="card"><h3>Date personale</h3><p class="muted">Versiunea demo nu trimite date către un server. La lansare trebuie publicată o politică GDPR și implementate măsuri de securitate.</p></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap foot"><div><strong class="brand">NOVA <b>REWARDS</b></strong><div>Program demonstrativ de afiliere.</div></div><div><a href="#reguli">Reguli</a> · <a href="mailto:contact@example.com">Contact (adresă demonstrativă)</a><div>© <span id="year"></span> NOVA REWARDS</div></div></div></footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const key = "nova_rewards_demo_profile_v1";
+  $("year").textContent = new Date().getFullYear();
+  function makeCode(name) {
+    const clean = name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,8) || "NOVA";
+    return clean + "-" + Math.random().toString(36).slice(2,7).toUpperCase();
+  }
+  function loadProfile() {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
+  }
+  function render() {
+    const profile = loadProfile();
+    if (profile) {
+      $("welcome").textContent = "Salut, " + profile.name + "!";
+      $("refLink").value = location.origin + location.pathname + "?ref=" + encodeURIComponent(profile.code) + "#produse";
+    } else {
+      $("welcome").textContent = "Bun venit!";
+      $("refLink").value = "Creează un profil pentru cod";
+    }
+  }
+  $("profileForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = $("displayName").value.trim();
+    if (!name) return;
+    localStorage.setItem(key, JSON.stringify({name, code: makeCode(name)}));
+    $("status").textContent = "Profil demo creat pe acest dispozitiv.";
+    render();
+  });
+  $("copyBtn").addEventListener("click", async () => {
+    const value = $("refLink").value;
+    if (value.startsWith("Creează")) { $("status").textContent = "Creează mai întâi un profil demo."; return; }
+    try { await navigator.clipboard.writeText(value); $("status").textContent = "Link demonstrativ copiat."; }
+    catch { $("refLink").select(); $("status").textContent = "Selectează și copiază manual linkul."; }
+  });
+  $("clearBtn").addEventListener("click", () => {
+    localStorage.removeItem(key); $("status").textContent = "Profilul demo a fost șters din acest browser."; render();
+  });
+  const params = new URLSearchParams(location.search);
+  const referral = params.get("ref");
+  if (referral) sessionStorage.setItem("nova_demo_referral", referral.slice(0,40));
+  render();
+})();
+</script>
+</body>
+</html>
